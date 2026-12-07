@@ -4,7 +4,7 @@ import { LayoutDashboard, Target, Calculator, History, Settings, Plus, ArrowUpRi
 
 const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
 const today = () => new Date().toISOString().slice(0,10);
-const weekStartDate = () => { const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.toISOString().slice(0,10); };
+const weekStartDate = () => { const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const frequencyLabel = f => f==='daily'?'hari':f==='weekly'?'minggu':'bulan';
 const daysLeft = d => Math.max(0,Math.ceil((new Date(d+'T23:59:59')-new Date())/86400000));
 const seedGoals = [
